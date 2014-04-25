@@ -4,3 +4,7 @@ DartRay is (at least at the time of conception) a direct port of the [PBRT](www.
 
 Being written in an interpreted language without the low level to-the-metal optimizations available to languages such as C/C++, DartRay has no pretension of being a production worthy renderer. 
 
+
+**Where's the documentation?**
+
+It'll come. In the mean time, please refer to [PBRT](www.pbrt.org) as DartRay is compatible with it.
