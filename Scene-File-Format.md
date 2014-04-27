@@ -35,11 +35,5 @@ The supported types of parameters are: _integer, float, point, vector, normal, b
       # Sets the current material to the 'matte' type, and set the Kd color parameter to [.4 .4 .4]
 
 
-###Render Settings
-These optional commands define the renderer, sampler, filter, and film to use.
-
-###Camera
-A camera and its transformation should be defined.
-
 ###WorldBegin / WorldEnd
 The scene, including all lights, materials and geometry, are defined between the **WorldBegin** and **WorldEnd** commands. The render will be invoked on the WorldEnd command.
