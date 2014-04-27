@@ -1,4 +1,4 @@
-DartRay supports loading scenes in the [PBRT scene file format](http://pbrt-katana.googlecode.com/git-history/2b55cff87b47cbaef863a53878b1c89183e4f716/pbrt-v2/docs/fileformat.pdf). 
+DartRay supports loading scenes in the [PBRT scene file format](https://github.com/mmp/pbrt-v2/blob/master/docs/fileformat.pdf). 
 
 A PBRT file is a plain text file that consists of a series of statements. The overall layout of a scene file is as follows:
 
