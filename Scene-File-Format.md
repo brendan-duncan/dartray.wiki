@@ -1,21 +1,29 @@
 DartRay supports loading scenes in the [PBRT scene file format](http://pbrt-katana.googlecode.com/git-history/2b55cff87b47cbaef863a53878b1c89183e4f716/pbrt-v2/docs/fileformat.pdf). 
 
-A PBRT file is a plain text file.
+A PBRT file is a plain text file that consists of a series of statements. The overall layout of a scene file is as follows:
+
+     [Dependency Renders]
+     [Render Settings]
+     [Camera]
+     WorldBegin
+       [Lights]
+       [Geometry]
+     WorldEnd # Render starts here
 
 ###Comments
-A comment begins with **#** and extend the rest of the line. Comments are ignored and can be used to disable sections of a scene or add annotations.
+A comment begins with **#** and extend the rest of the line. Comments are ignored by the loader and can be used to disable sections of a scene or add annotations.
 
-###Commands
-A command contains a type name and a parameter list.
+###Statements
+A statement contains a command name and a parameter list, though some commands don't require a parameter list.
 
 ###Parameter Lists
-A command can have two types of parameters: positional and named. 
-Some commands don't take any parameters. Some only positional, some only named, and some both.
+There are two types of parameters: positional and named. Positional parameters are always required by the command, but named parameters always have default values and are only necessary to be specified if you are changing the value from its default. Some commands do not require any parameters; some require only positional; some only named; and some use both.
 
 A named parameter uses the form: "type name" value.<br>
 For example:<br>
 **"color Kd" [.4 .4 .4]** specifies a color parameter named Kd with a value of 3 floats.<br>
-**"float radius" [10]** specifies a float parameter named radius with a single float value.
+**"float radius" [10]** specifies a float parameter named radius with a single float value.<br>
+Because DartRay consists mostly of extensions built on a light weight core foundation, the scene loader don't know anything about types of parameters needed an extension, which is why specifying the type of a parameter is necessary.
 
 The supported types of parameters are: _integer, float, point, vector, normal, bool, string, texture, color, rgb, spectrum, xyz, and blackbody_.
 
@@ -27,15 +35,6 @@ The supported types of parameters are: _integer, float, point, vector, normal, b
       Material "matte" "color Kd" [.4 .4 .4]
       # Sets the current material to the 'matte' type, and set the Kd color parameter to [.4 .4 .4]
 
-###Basic Scene Format
-
-     [Render Settings]
-     [Camera]
-
-     WorldBegin
-       [lights]
-       [geometry]
-     WorldEnd # Render starts here
 
 ###Render Settings
 These optional commands define the renderer, sampler, filter, and film to use.
