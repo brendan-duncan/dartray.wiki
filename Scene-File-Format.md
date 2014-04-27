@@ -19,8 +19,7 @@ A statement contains a command name and a parameter list, though some commands d
 ###Parameter Lists
 There are two types of parameters: positional and named. Positional parameters are always required by the command, but named parameters always have default values and are only necessary to be specified if you are changing the value from its default. Some commands do not require any parameters; some require only positional; some only named; and some use both.
 
-A named parameter uses the form: "type name" value.<br>
-For example:<br>
+A named parameter uses the form: _"type name"_ value. For example:<br>
 **"color Kd" [.4 .4 .4]** specifies a color parameter named Kd with a value of 3 floats.<br>
 **"float radius" [10]** specifies a float parameter named radius with a single float value.<br>
 Because DartRay consists mostly of extensions built on a light weight core foundation, the scene loader don't know anything about types of parameters needed an extension, which is why specifying the type of a parameter is necessary.
