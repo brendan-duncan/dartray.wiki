@@ -16,6 +16,15 @@ A comment begins with **#** and extend the rest of the line. Comments are ignore
 ###Statements
 A statement contains a command name and a parameter list, though some commands don't require a parameter list.
 
+Translate 0 10 0
+      # The Translate command with three positional parameters. This will apply a translation to the 
+      # current transformation by 10 units in y direction.
+
+      Material "matte" "color Kd" [.4 .4 .4]
+      # The Material command with one positional parameter (specifying the type of material), and one named 
+      # parameter, which is passed to the created matte material object to set the Kd color value to 
+      # [.4 .4 .4].
+
 ###Parameter Lists
 There are two types of parameters: positional and named. Positional parameters are always required by the command, but named parameters always have default values and are only necessary to be specified if you are changing the value from its default. Some commands do not require any parameters; some require only positional; some only named; and some use both.
 
@@ -25,18 +34,6 @@ A named parameter uses the form: _"type name"_ value. For example:<br>
 Because DartRay consists mostly of extensions built on a light weight core foundation, the scene loader don't know anything about types of parameters needed an extension, which is why specifying the type of a parameter is necessary.
 
 The supported types of parameters are: _integer, float, point, vector, normal, bool, string, texture, color, rgb, spectrum, xyz, and blackbody_.
-
-###Command Examples
-
-      Translate 0 10 0
-      # The Translate command with three positional parameters. This will apply a translation to the 
-      # current transformation by 10 units in y direction.
-
-      Material "matte" "color Kd" [.4 .4 .4]
-      # The Material command with one positional parameter (specifying the type of material), and one named 
-      # parameter, which is passed to the created matte material object to set the Kd color value to 
-      # [.4 .4 .4].
-
 
 ###WorldBegin / WorldEnd
 The scene, including all lights, materials and geometry, are defined between the **WorldBegin** and **WorldEnd** commands. The render will be invoked on the WorldEnd command.
