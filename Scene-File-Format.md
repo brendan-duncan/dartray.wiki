@@ -16,7 +16,7 @@ A comment begins with **#** and extend the rest of the line. Comments are ignore
 ###Statements
 A statement contains a command name and a parameter list, though some commands don't require a parameter list.
 
-Translate 0 10 0
+      Translate 0 10 0
       # The Translate command with three positional parameters. This will apply a translation to the 
       # current transformation by 10 units in y direction.
 
