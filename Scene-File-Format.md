@@ -29,10 +29,13 @@ The supported types of parameters are: _integer, float, point, vector, normal, b
 ###Command Examples
 
       Translate 0 10 0
-      # Translates the current transformation by 10 units in y
+      # The Translate command with three positional parameters. This will apply a translation to the 
+      # current transformation by 10 units in y direction.
 
       Material "matte" "color Kd" [.4 .4 .4]
-      # Sets the current material to the 'matte' type, and set the Kd color parameter to [.4 .4 .4]
+      # The Material command with one positional parameter (specifying the type of material), and one named 
+      # parameter, which is passed to the created matte material object to set the Kd color value to 
+      # [.4 .4 .4].
 
 
 ###WorldBegin / WorldEnd
