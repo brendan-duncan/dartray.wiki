@@ -37,3 +37,8 @@ The supported types of parameters are: _integer, float, point, vector, normal, b
 
 ###WorldBegin / WorldEnd
 The scene, including all lights, materials and geometry, are defined between the **WorldBegin** and **WorldEnd** commands. The render will be invoked on the WorldEnd command.
+
+###Include statements
+You can use the statement<br>
+**Include _"filename"_**<br>
+to load another file into the current file in-place. The contents of _"filename"_ will be parsed as if it were in the current file.
