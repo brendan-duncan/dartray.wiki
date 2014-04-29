@@ -80,3 +80,12 @@ As a scene is parsed, the loader keeps track of the current transformation matri
      TransformEnd
 
 
+###Graphics State
+As the scene file is parsed, a current graphics state is maintained that is applied to geometry and lights that are created. This includes texture, area light, material, transformation, and orientation properties.
+
+**Attribute Stack**<br>
+The current graphics state can be pushed and popped from the attribute stack. This allows you to modify the graphics state for certain objects without affecting others.
+
+     AttributeBegin
+     AttributeEnd
+
