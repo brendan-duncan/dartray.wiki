@@ -42,3 +42,41 @@ The scene, including all lights, materials and geometry, are defined between the
 You can use the statement<br>
 **Include _"filename"_**<br>
 to load another file into the current file in-place. The contents of _"filename"_ will be parsed as if it were in the current file.
+
+###Transformations
+As a scene is parsed, the loader keeps track of the current transformation matrix. This transformation is applied to cameras, lights and geometry as they are created. Some commands, such as Translate or Rotate, affect the current transformation. The current transformation is also reset to identity on _WorldBegin_.
+
+**Transformation Commands**
+
+     Identity
+     Translate x y z
+     Scale x y z
+     Rotate angle x y z
+     LookAt ex ey ez lx ly lz ux uy uz
+     CoordinateSystem "name"
+     CoordSysTransform "name"
+     Transform m00 ... m33
+     ConcatTransform m00 ... m33
+
+**Transformation Stack**
+
+     TransformBegin
+     TranformEnd
+
+**Animating Transforms**<br>
+
+     TransformTimes start end
+     ActiveTransform [StartTime | EndTime | All]
+
+**Transformation Example**
+
+     TranformBegin
+       Translate 0 10 0
+       ActiveTransform StartTime
+       Rotate 90 1 0 0
+       ActiveTransform EndTime
+       Rotate 120 0 1 0
+       ActiveTransform All
+     TransformEnd
+
+
