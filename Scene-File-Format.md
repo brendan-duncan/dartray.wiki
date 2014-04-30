@@ -104,7 +104,80 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 
 **Renderer** _"type" &lt;parameters&gt;_<br>
 
-##Camera
+##Accelerators
+**Accelerator** _"bvh" &lt;parameters&gt;_<br>
+
+**Accelerator** _"grid" &lt;parameters&gt;_<br>
+
+**Accelerator** _"kdtree" &lt;parameters&gt;_<br>
+
+**Accelerator** _"bruteforce" &lt;parameters&gt;_<br>
+
+##Pixels
+**Pixels** _"tile" &lt;parameters&gt;_<br>
+
+**Pixels** _"random" &lt;parameters&gt;_<br>
+
+**Pixels** _"linear" &lt;parameters&gt;_<br>
+
+##Samplers
+**Sampler** _"adaptive" &lt;parameters&gt;_<br>
+
+**Sampler** _"bestcandidate" &lt;parameters&gt;_<br>
+
+**Sampler** _"halton" &lt;parameters&gt;_<br>
+
+**Sampler** _"lowdiscrepency" &lt;parameters&gt;_<br>
+
+**Sampler** _"random" &lt;parameters&gt;_<br>
+
+**Sampler** _"stratified" &lt;parameters&gt;_<br>
+
+
+##PixelFilters
+**PixelFilter** _"box" &lt;parameters&gt;_<br>
+
+**PixelFilter** _"gaussian" &lt;parameters&gt;_<br>
+
+**PixelFilter** _"sinc" &lt;parameters&gt;_<br>
+
+**PixelFilter** _"mitchell" &lt;parameters&gt;_<br>
+
+**PixelFilter** _"triangle" &lt;parameters&gt;_<br>
+
+
+##SurfaceIntegrators
+**SurfaceIntegrator** _"ambientocclusion" &lt;parameters&gt;_<br>
+
+**SurfaceIntegrator** _"diffuseprt" &lt;parameters&gt;_<br>
+
+**SurfaceIntegrator** _"directlighting" &lt;parameters&gt;_<br>
+
+**SurfaceIntegrator** _"glossyprt" &lt;parameters&gt;_<br>
+
+**SurfaceIntegrator** _"igi" &lt;parameters&gt;_<br>
+
+**SurfaceIntegrator** _"irradiancecache" &lt;parameters&gt;_<br>
+
+**SurfaceIntegrator** _"path" &lt;parameters&gt;_<br>
+
+**SurfaceIntegrator** _"photonmap" &lt;parameters&gt;_<br>
+
+**SurfaceIntegrator** _"whitted" &lt;parameters&gt;_<br>
+
+**SurfaceIntegrator** _"useprobes" &lt;parameters&gt;_<br>
+
+**SurfaceIntegrator** _"dipolesubsurface" &lt;parameters&gt;_<br>
+
+
+#VolumeIntegrators
+
+**VolumeIntegrator** _"emission" &lt;parameters&gt;_<br>
+
+**VolumeIntegrator** _"single" &lt;parameters&gt;_<br>
+
+
+##Cameras
 **Camera** _"perspective" &lt;parameters&gt;_<br>
 
 **Camera** _"orthographic" &lt;parameters&gt;_<br>
