@@ -1,6 +1,6 @@
 **What is DartRay?**
 
-DartRay is a direct port of the [PBRT](www.pbrt.org) physically based ray tracer by Matt Pharr and Greg Humphreys. It is written in a very modular fashion, with a small core library and the actual rendering algorithms written as extensions. This allows developers to experiment with new rendering techniques by implementing extensions for the various parts of the rendering pipeline. 
+DartRay is a port of the [PBRT](www.pbrt.org) physically based ray tracer by Matt Pharr and Greg Humphreys. It is written in a very modular fashion, with a small core library and the actual rendering algorithms written as extensions. This allows developers to experiment with new rendering techniques by implementing extensions for the various parts of the rendering pipeline. 
 
 ###[Scene File Format](https://github.com/brendan-duncan/dartray/wiki/Scene-File-Format)
 
