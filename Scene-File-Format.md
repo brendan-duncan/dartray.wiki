@@ -83,11 +83,23 @@ As a scene is parsed, the loader keeps track of the current transformation matri
 ###Graphics State
 As the scene file is parsed, a current graphics state is maintained that is applied to geometry and lights that are created. This includes texture, area light, material, transformation, and orientation properties.
 
+**Surface Orientation**<br>
+
+     ReverseOrientation
+
 **Attribute Stack**<br>
 The current graphics state can be pushed and popped from the attribute stack. This allows you to modify the graphics state for certain objects without affecting others.
 
      AttributeBegin
      AttributeEnd
+
+
+##Object Instancing
+
+     ObjectBegin _"name"_
+     ObjectEnd
+     ObjectInstance _"name"_
+
 
 ##Render Settings
 **Accelerator** _"type" &lt;parameters&gt;_<br>
@@ -104,6 +116,7 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 
 **Renderer** _"type" &lt;parameters&gt;_<br>
 
+
 ##Accelerators
 **Accelerator** _"bvh" &lt;parameters&gt;_<br>
 
@@ -113,12 +126,14 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 
 **Accelerator** _"bruteforce" &lt;parameters&gt;_<br>
 
-##Pixels
+
+##Pixel Samplers
 **Pixels** _"tile" &lt;parameters&gt;_<br>
 
 **Pixels** _"random" &lt;parameters&gt;_<br>
 
 **Pixels** _"linear" &lt;parameters&gt;_<br>
+
 
 ##Samplers
 **Sampler** _"adaptive" &lt;parameters&gt;_<br>
@@ -134,7 +149,7 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 **Sampler** _"stratified" &lt;parameters&gt;_<br>
 
 
-##PixelFilters
+##Pixel Filters
 **PixelFilter** _"box" &lt;parameters&gt;_<br>
 
 **PixelFilter** _"gaussian" &lt;parameters&gt;_<br>
@@ -146,7 +161,7 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 **PixelFilter** _"triangle" &lt;parameters&gt;_<br>
 
 
-##SurfaceIntegrators
+##Surface Integrators
 **SurfaceIntegrator** _"ambientocclusion" &lt;parameters&gt;_<br>
 
 **SurfaceIntegrator** _"diffuseprt" &lt;parameters&gt;_<br>
@@ -170,7 +185,7 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 **SurfaceIntegrator** _"dipolesubsurface" &lt;parameters&gt;_<br>
 
 
-##VolumeIntegrators
+##Volume Integrators
 
 **VolumeIntegrator** _"emission" &lt;parameters&gt;_<br>
 
@@ -183,6 +198,7 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 **Camera** _"orthographic" &lt;parameters&gt;_<br>
 
 **Camera** _"environment" &lt;parameters&gt;_<br>
+
 
 ##Lights
 **Light** _"distant" &lt;parameters&gt;_<br>
@@ -197,12 +213,87 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 
 **Light** _"projection" &lt;parameters&gt;_<br>
 
+
 ##Area Lights
 **AreaLightSource** _"diffuse" &lt;parameters&gt;_<br>
 
+
 ##Materials
+**Material** _"glass" &lt;parameters&gt;_<br>
+
+**Material** _"kdsubsurface" &lt;parameters&gt;_<br>
+
+**Material** _"matte" &lt;parameters&gt;_<br>
+
+**Material** _"measured" &lt;parameters&gt;_<br>
+
+**Material** _"metal" &lt;parameters&gt;_<br>
+
+**Material** _"mirror" &lt;parameters&gt;_<br>
+
+**Material** _"plastic" &lt;parameters&gt;_<br>
+
+**Material** _"shinymetal" &lt;parameters&gt;_<br>
+
+**Material** _"substrate" &lt;parameters&gt;_<br>
+
+**Material** _"subsurface" &lt;parameters&gt;_<br>
+
+**Material** _"translucent" &lt;parameters&gt;_<br>
+
+**Material** _"uber" &lt;parameters&gt;_<br>
+
 
 ##Textures
+**Texture** _"bilerp" &lt;parameters&gt;_<br>
+
+**Texture** _"checkerboard" &lt;parameters&gt;_<br>
+
+**Texture** _"constant" &lt;parameters&gt;_<br>
+
+**Texture** _"dots" &lt;parameters&gt;_<br>
+
+**Texture** _"fbm" &lt;parameters&gt;_<br>
+
+**Texture** _"imagemap" &lt;parameters&gt;_<br>
+
+**Texture** _"marble" &lt;parameters&gt;_<br>
+
+**Texture** _"mix" &lt;parameters&gt;_<br>
+
+**Texture** _"scale" &lt;parameters&gt;_<br>
+
+**Texture** _"uv" &lt;parameters&gt;_<br>
+
+**Texture** _"windy" &lt;parameters&gt;_<br>
+
+**Texture** _"wrinkled" &lt;parameters&gt;_<br>
+
 
 ##Shapes
+**Shape** _"cone" &lt;parameters&gt;_<br>
 
+**Shape** _"cylinder" &lt;parameters&gt;_<br>
+
+**Shape** _"disk" &lt;parameters&gt;_<br>
+
+**Shape** _"heightfield" &lt;parameters&gt;_<br>
+
+**Shape** _"hyperboloid" &lt;parameters&gt;_<br>
+
+**Shape** _"loopsubdiv" &lt;parameters&gt;_<br>
+
+**Shape** _"nurbs" &lt;parameters&gt;_<br>
+
+**Shape** _"paraboloid" &lt;parameters&gt;_<br>
+
+**Shape** _"sphere" &lt;parameters&gt;_<br>
+
+**Shape** _"trianglemesh" &lt;parameters&gt;_<br>
+
+##Volume Regions
+**Volume** _"exponential" &lt;parameters&gt;_<br>
+
+**Volume** _"homogeneous" &lt;parameters&gt;_<br>
+
+**Volume** _"volumegrid" &lt;parameters&gt;_<br>
