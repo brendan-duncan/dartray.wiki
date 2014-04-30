@@ -89,3 +89,47 @@ The current graphics state can be pushed and popped from the attribute stack. Th
      AttributeBegin
      AttributeEnd
 
+##Render Settings
+**Accelerator** _"type" &lt;parameters&gt;_<br>
+
+**Pixels** _"type" &lt;parameters&gt;_<br>
+
+**Sampler** _"type" &lt;parameters&gt;_<br>
+
+**PixelFilter** _"type" &lt;parameters&gt;_<br>
+
+**SurfaceIntegrator** _"type" &lt;parameters&gt;_<br>
+
+**VolumeIntegrator** _"type" &lt;parameters&gt;_<br>
+
+**Renderer** _"type" &lt;parameters&gt;_<br>
+
+##Camera
+**Camera** _"perspective" &lt;parameters&gt;_<br>
+
+**Camera** _"orthographic" &lt;parameters&gt;_<br>
+
+**Camera** _"environment" &lt;parameters&gt;_<br>
+
+##Lights
+**Light** _"distant" &lt;parameters&gt;_<br>
+
+**Light** _"point" &lt;parameters&gt;_<br>
+
+**Light** _"spot" &lt;parameters&gt;_<br>
+
+**Light** _"infinite" &lt;parameters&gt;_<br>
+
+**Light** _"goniometric" &lt;parameters&gt;_<br>
+
+**Light** _"projection" &lt;parameters&gt;_<br>
+
+##Area Lights
+**AreaLightSource** _"diffuse" &lt;parameters&gt;_<br>
+
+##Materials
+
+##Textures
+
+##Shapes
+
