@@ -58,10 +58,15 @@ As a scene is parsed, the loader keeps track of the current transformation matri
      Transform m00 ... m33
      ConcatTransform m00 ... m33
 
-**Transformation Stack**
+**Transformation Stack**<br>
+The current transformation can be pushed / popped from the transformation stack, allowing objects to affect the transformation without affecting other objects. The following commands will push and pop the transformation onto the transformation stack:
 
      TransformBegin
      TranformEnd
+     ObjectBegin
+     ObjectEnd
+     AttributeBegin
+     AttributeEnd
 
 **Animating Transforms**<br>
 
@@ -70,14 +75,17 @@ As a scene is parsed, the loader keeps track of the current transformation matri
 
 **Transformation Example**
 
-     TranformBegin
+     # A motion-blurred sphere
+     AttributeBegin
        Translate 0 10 0
        ActiveTransform StartTime
        Rotate 90 1 0 0
        ActiveTransform EndTime
        Rotate 120 0 1 0
        ActiveTransform All
-     TransformEnd
+       Material "matte"
+       Shape "sphere"
+     AttributeEnd
 
 
 ###Graphics State
@@ -88,10 +96,12 @@ As the scene file is parsed, a current graphics state is maintained that is appl
      ReverseOrientation
 
 **Attribute Stack**<br>
-The current graphics state can be pushed and popped from the attribute stack. This allows you to modify the graphics state for certain objects without affecting others.
+The current graphics state can be pushed and popped from the attribute stack. This allows you to modify the graphics state for certain objects without affecting others. The following commands push/pop the graphics state:
 
      AttributeBegin
      AttributeEnd
+     ObjectBegin
+     ObjectEnd
 
 
 ##Object Instancing
@@ -102,6 +112,8 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 
 
 ##Render Settings
+The following commands affect the settings used to render the scene.<br>
+
 **Accelerator** _"type" &lt;parameters&gt;_<br>
 
 **Pixels** _"type" &lt;parameters&gt;_<br>
@@ -118,6 +130,8 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 
 
 ##Accelerators
+Accelerators improve rendering performance by optimizing how rays do intersection tests with the geometry in the scene.<br>
+
 **Accelerator** _"bvh" &lt;parameters&gt;_<br>
 
 **Accelerator** _"grid" &lt;parameters&gt;_<br>
@@ -128,6 +142,8 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 
 
 ##Pixel Samplers
+Pixel Samplers control the order in which pixels are evaluated for rendering. This controls which pixel is to be rendered, not the samples within the pixel, which is controlled by the **Sampler**.<br>
+
 **Pixels** _"tile" &lt;parameters&gt;_<br>
 
 **Pixels** _"random" &lt;parameters&gt;_<br>
@@ -136,6 +152,8 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 
 
 ##Samplers
+A Sampler controls the number and position on the image plane to generate rays through. Most Samplers will use a Pixel Sampler to control which pixel to generate sub-samples for.<br>
+
 **Sampler** _"adaptive" &lt;parameters&gt;_<br>
 
 **Sampler** _"bestcandidate" &lt;parameters&gt;_<br>
@@ -150,6 +168,8 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 
 
 ##Pixel Filters
+Pixel Filters control how samples are blended to generate the pixel color of the output image.<br>
+
 **PixelFilter** _"box" &lt;parameters&gt;_<br>
 
 **PixelFilter** _"gaussian" &lt;parameters&gt;_<br>
@@ -162,6 +182,8 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 
 
 ##Surface Integrators
+Surface Integrators control how light is reflected back from a surface in the direction that a ray is coming from. This takes into account the lights in the scene and the surface material properties.<br>
+
 **SurfaceIntegrator** _"ambientocclusion" &lt;parameters&gt;_<br>
 
 **SurfaceIntegrator** _"diffuseprt" &lt;parameters&gt;_<br>
@@ -183,13 +205,6 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 **SurfaceIntegrator** _"useprobes" &lt;parameters&gt;_<br>
 
 **SurfaceIntegrator** _"dipolesubsurface" &lt;parameters&gt;_<br>
-
-
-##Volume Integrators
-
-**VolumeIntegrator** _"emission" &lt;parameters&gt;_<br>
-
-**VolumeIntegrator** _"single" &lt;parameters&gt;_<br>
 
 
 ##Cameras
@@ -291,9 +306,17 @@ The current graphics state can be pushed and popped from the attribute stack. Th
 
 **Shape** _"trianglemesh" &lt;parameters&gt;_<br>
 
+
 ##Volume Regions
 **Volume** _"exponential" &lt;parameters&gt;_<br>
 
 **Volume** _"homogeneous" &lt;parameters&gt;_<br>
 
 **Volume** _"volumegrid" &lt;parameters&gt;_<br>
+
+
+##Volume Integrators
+
+**VolumeIntegrator** _"emission" &lt;parameters&gt;_<br>
+
+**VolumeIntegrator** _"single" &lt;parameters&gt;_<br>
