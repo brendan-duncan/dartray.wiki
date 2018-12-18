@@ -10,10 +10,10 @@ A PBRT file is a plain text file that consists of a series of statements. The ov
        [Geometry]
      WorldEnd # Render starts here
 
-###Comments
+### Comments
 A comment begins with **#** and extend the rest of the line. Comments are ignored by the loader and can be used to disable sections of a scene or add annotations.
 
-###Statements
+### Statements
 A statement contains a command name and a parameter list, though some commands don't require a parameter list.
 
       Translate 0 10 0
@@ -25,7 +25,7 @@ A statement contains a command name and a parameter list, though some commands d
       # parameter, which is passed to the created matte material object to set the Kd color value to 
       # [.4 .4 .4].
 
-###Parameter Lists
+### Parameter Lists
 There are two types of parameters: positional and named. Positional parameters are always required by the command, but named parameters always have default values and are only necessary to be specified if you are changing the value from its default. Some commands do not require any parameters; some require only positional; some only named; and some use both.
 
 A named parameter uses the form: _"type name"_ value. For example:<br>
@@ -35,15 +35,15 @@ Because DartRay consists mostly of extensions built on a light weight core found
 
 The supported types of parameters are: _integer, float, point, vector, normal, bool, string, texture, color, rgb, spectrum, xyz, and blackbody_.
 
-###WorldBegin / WorldEnd
+### WorldBegin / WorldEnd
 The scene, including all lights, materials and geometry, are defined between the **WorldBegin** and **WorldEnd** commands. The render will be invoked on the WorldEnd command.
 
-###Include statements
+### Include statements
 You can use the statement<br>
 **Include _"filename"_**<br>
 to load another file into the current file in-place. The contents of _"filename"_ will be parsed as if it were in the current file.
 
-###Transformations
+### Transformations
 As a scene is parsed, the loader keeps track of the current transformation matrix. This transformation is applied to cameras, lights and geometry as they are created. Some commands, such as Translate or Rotate, affect the current transformation. The current transformation is also reset to identity on _WorldBegin_.
 
 **Transformation Commands**
@@ -88,7 +88,7 @@ The current transformation can be pushed / popped from the transformation stack,
      AttributeEnd
 
 
-###Graphics State
+### Graphics State
 As the scene file is parsed, a current graphics state is maintained that is applied to geometry and lights that are created. This includes texture, area light, material, transformation, and orientation properties.
 
 **Surface Orientation**<br>
@@ -111,7 +111,7 @@ The current graphics state can be pushed and popped from the attribute stack. Th
      ObjectInstance _"name"_
 
 
-##Render Settings
+## Render Settings
 The following commands affect the settings used to render the scene.<br>
 
 **Accelerator** _"type" &lt;parameters&gt;_<br>
@@ -129,7 +129,7 @@ The following commands affect the settings used to render the scene.<br>
 **Renderer** _"type" &lt;parameters&gt;_<br>
 
 
-##Accelerators
+## Accelerators
 Accelerators improve rendering performance by optimizing how rays do intersection tests with the geometry in the scene.<br>
 
 **Accelerator** _"bvh" &lt;parameters&gt;_<br>
@@ -141,7 +141,7 @@ Accelerators improve rendering performance by optimizing how rays do intersectio
 **Accelerator** _"bruteforce" &lt;parameters&gt;_<br>
 
 
-##Pixel Samplers
+## Pixel Samplers
 Pixel Samplers control the order in which pixels are evaluated for rendering. This controls which pixel is to be rendered, not the samples within the pixel, which is controlled by the **Sampler**.<br>
 
 **Pixels** _"tile" &lt;parameters&gt;_<br>
@@ -151,7 +151,7 @@ Pixel Samplers control the order in which pixels are evaluated for rendering. Th
 **Pixels** _"linear" &lt;parameters&gt;_<br>
 
 
-##Samplers
+## Samplers
 A Sampler controls the number and position on the image plane to generate rays through. Most Samplers will use a Pixel Sampler to control which pixel to generate sub-samples for.<br>
 
 **Sampler** _"adaptive" &lt;parameters&gt;_<br>
@@ -167,7 +167,7 @@ A Sampler controls the number and position on the image plane to generate rays t
 **Sampler** _"stratified" &lt;parameters&gt;_<br>
 
 
-##Pixel Filters
+## Pixel Filters
 Pixel Filters control how samples are blended to generate the pixel color of the output image.<br>
 
 **PixelFilter** _"box" &lt;parameters&gt;_<br>
@@ -181,7 +181,7 @@ Pixel Filters control how samples are blended to generate the pixel color of the
 **PixelFilter** _"triangle" &lt;parameters&gt;_<br>
 
 
-##Surface Integrators
+## Surface Integrators
 Surface Integrators control how light is reflected back from a surface in the direction that a ray is coming from. This takes into account the lights in the scene and the surface material properties.<br>
 
 **SurfaceIntegrator** _"ambientocclusion" &lt;parameters&gt;_<br>
@@ -207,7 +207,7 @@ Surface Integrators control how light is reflected back from a surface in the di
 **SurfaceIntegrator** _"dipolesubsurface" &lt;parameters&gt;_<br>
 
 
-##Cameras
+## Cameras
 **Camera** _"perspective" &lt;parameters&gt;_<br>
 
 **Camera** _"orthographic" &lt;parameters&gt;_<br>
@@ -215,7 +215,7 @@ Surface Integrators control how light is reflected back from a surface in the di
 **Camera** _"environment" &lt;parameters&gt;_<br>
 
 
-##Lights
+## Lights
 **Light** _"distant" &lt;parameters&gt;_<br>
 
 **Light** _"point" &lt;parameters&gt;_<br>
@@ -229,11 +229,11 @@ Surface Integrators control how light is reflected back from a surface in the di
 **Light** _"projection" &lt;parameters&gt;_<br>
 
 
-##Area Lights
+## Area Lights
 **AreaLightSource** _"diffuse" &lt;parameters&gt;_<br>
 
 
-##Materials
+## Materials
 **Material** _"glass" &lt;parameters&gt;_<br>
 
 **Material** _"kdsubsurface" &lt;parameters&gt;_<br>
@@ -259,7 +259,7 @@ Surface Integrators control how light is reflected back from a surface in the di
 **Material** _"uber" &lt;parameters&gt;_<br>
 
 
-##Textures
+## Textures
 **Texture** _"bilerp" &lt;parameters&gt;_<br>
 
 **Texture** _"checkerboard" &lt;parameters&gt;_<br>
@@ -285,7 +285,7 @@ Surface Integrators control how light is reflected back from a surface in the di
 **Texture** _"wrinkled" &lt;parameters&gt;_<br>
 
 
-##Shapes
+## Shapes
 **Shape** _"cone" &lt;parameters&gt;_<br>
 
 **Shape** _"cylinder" &lt;parameters&gt;_<br>
