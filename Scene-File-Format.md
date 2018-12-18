@@ -307,7 +307,7 @@ Surface Integrators control how light is reflected back from a surface in the di
 **Shape** _"trianglemesh" &lt;parameters&gt;_<br>
 
 
-##Volume Regions
+## Volume Regions
 **Volume** _"exponential" &lt;parameters&gt;_<br>
 
 **Volume** _"homogeneous" &lt;parameters&gt;_<br>
@@ -315,7 +315,7 @@ Surface Integrators control how light is reflected back from a surface in the di
 **Volume** _"volumegrid" &lt;parameters&gt;_<br>
 
 
-##Volume Integrators
+## Volume Integrators
 
 **VolumeIntegrator** _"emission" &lt;parameters&gt;_<br>
 
